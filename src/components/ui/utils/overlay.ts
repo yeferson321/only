@@ -26,3 +26,18 @@ export const trapFocus = (element: HTMLElement, event: KeyboardEvent) => {
         (event.shiftKey ? lastFocusable : firstFocusable).focus();
     }
 };
+
+export const syncOverlayRoute = (name: "modal" | "sidebar", id: string, path: string) => {
+    const isOverlayPath = () => location.pathname === path;
+
+    window.addEventListener(`${name}:change:${id}`, (event) => {
+        const { isOpen } = event.detail;
+
+        if (isOpen && !isOverlayPath()) history.pushState(null, "", path);
+        else if (!isOpen && isOverlayPath()) history.back();
+    });
+
+    window.addEventListener("popstate", () => {
+        window.dispatchEvent(new Event(`${name}:${isOverlayPath() ? "show" : "hide"}:${id}`));
+    });
+};

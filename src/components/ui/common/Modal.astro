@@ -16,14 +16,16 @@ interface Props {
     /** Espacio entre el panel y el borde de la pantalla (se aplica como `padding`). */
     offset?: string;
     verticalPosition?: 'top' | 'center' | 'bottom';
+    /** Ruta que se muestra en la URL mientras el modal está abierto, sin recargar. Ej: "/modal". */
+    route?: string;
     /** Quita el modal del DOM mientras está cerrado. @default false */
     unmount?: boolean;
 };
 
-const { id, class: className, overlayColor, offset, verticalPosition = 'center', unmount = false } = Astro.props;
+const { id, class: className, overlayColor, offset, verticalPosition = 'center', route, unmount = false } = Astro.props;
 ---
 
-<div id={id} class:list={["modal", className]} data-modal-id={id} data-state="closed" data-vertical={verticalPosition} data-unmount={String(unmount)} data-scroll-lock aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true">
+<div id={id} class:list={["modal", className]} data-modal-id={id} data-state="closed" data-vertical={verticalPosition} data-route={route} data-unmount={String(unmount)} data-scroll-lock aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-overlay" style={overlayColor && `--overlay-color: ${overlayColor};`}></div>
     <div class="modal-wrapper">
         <div class="modal-positioner" style={offset && `--offset: ${offset};`}>
@@ -102,11 +104,11 @@ const { id, class: className, overlayColor, offset, verticalPosition = 'center',
 </style>
 
 <script>
-    import { appendChildElement, removeElement, trapFocus } from '../utils/overlay';
-    import type { ChangeDetail } from './types.ts';
+    import type { OpenChangeDetail } from './types.ts';
+    import { appendChildElement, removeElement, trapFocus, syncOverlayRoute } from '../utils/overlay';
 
     const setupModal = (modalElement: HTMLDivElement) => {
-        const { modalId, unmount } = modalElement.dataset;
+        const { modalId, route, unmount } = modalElement.dataset;
         if (!modalId) throw new Error('Missing "data-modal-id" attribute on Modal component');
 
         const overlayElement = modalElement.querySelector<HTMLDivElement>(".modal-overlay");
@@ -129,7 +131,7 @@ const { id, class: className, overlayColor, offset, verticalPosition = 'center',
         };
 
         const emitChange = (isOpen: boolean) => {
-            const detail: ChangeDetail = { isOpen };
+            const detail: OpenChangeDetail = { isOpen };
             modalElement.dispatchEvent(new CustomEvent("modal:change", { detail }));
             window.dispatchEvent(new CustomEvent(`modal:change:${modalId}`, { detail }));
         };
@@ -148,23 +150,11 @@ const { id, class: className, overlayColor, offset, verticalPosition = 'center',
 
             modalElement.dataset.state = "opening";
 
-            // getComputedStyle(panelElement).transform;
-            // setAccessibility(true);
-            // emitChange(true);
-            // modalElement.addEventListener("keydown", handleKeyboard);
-            // (focusableElement || modalElement).focus({ preventScroll: true });
-
-
-            requestAnimationFrame(() =>
-            
-                requestAnimationFrame(() => {
-                    setAccessibility(true);
-                    emitChange(true);
-                    modalElement.addEventListener("keydown", handleKeyboard);
-                    (focusableElement || modalElement).focus({ preventScroll: true });
-                })
-            );
-          
+            getComputedStyle(panelElement).transform;
+            setAccessibility(true);
+            emitChange(true);
+            modalElement.addEventListener("keydown", handleKeyboard);
+            (focusableElement || modalElement).focus({ preventScroll: true });
         };
 
         const hideModal = () => {
@@ -189,6 +179,7 @@ const { id, class: className, overlayColor, offset, verticalPosition = 'center',
         closeButtonElements.forEach((button) => button.addEventListener("click", hideModal));
         window.addEventListener(`modal:show:${modalId}`, showModal);
         window.addEventListener(`modal:hide:${modalId}`, hideModal);
+        if (route) syncOverlayRoute("modal", modalId, route);
     };
 
     document.querySelectorAll<HTMLDivElement>(".modal").forEach(setupModal);

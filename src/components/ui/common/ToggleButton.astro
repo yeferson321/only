@@ -9,11 +9,13 @@ interface Props extends astroHTML.JSX.ButtonHTMLAttributes {
 const { id, type = "button", class: className, ariaLabelVisible, ariaLabelHidden, ...attributes } = Astro.props;
 ---
 
-<button id={id} type={type} class:list={["toggle-button", className]} data-toggle-button-id={id} data-state="false" data-aria-label-visible={ariaLabelVisible} data-aria-label-hidden={ariaLabelHidden} aria-label={ariaLabelVisible} {...attributes}>
+<button id={id} type={type} class:list={["toggle-button", className]} data-toggle-button-id={id} data-state="released" data-aria-label-visible={ariaLabelVisible} data-aria-label-hidden={ariaLabelHidden} aria-label={ariaLabelVisible} {...attributes}>
     <slot />
 </button>
 
 <script>
+    import type { PressedChangeDetail } from './types.ts';
+
     const ARIA_STATE_ATTRIBUTES = ["aria-pressed", "aria-busy"];
 
     const setupToggleButton = (buttonElement: HTMLButtonElement) => {
@@ -33,24 +35,28 @@ const { id, type = "button", class: className, ariaLabelVisible, ariaLabelHidden
             ariaStateNames.forEach((name) => buttonElement.setAttribute(name, String(isPressed)));
         };
 
-        const toggleVisibility = (nextIsPressed: boolean) => {
-            if (buttonElement.dataset.state === String(nextIsPressed)) return;
-
-            buttonElement.dataset.state = String(nextIsPressed);
-
-            setAccessibility(nextIsPressed);
-
-            slotElements.forEach((element) => element.dataset.toggleButtonSlot = element.dataset.toggleButtonSlot === "visible" ? "hidden" : "visible");
-
-            buttonElement.dispatchEvent(new CustomEvent("toggle-button:change", { detail: { state: nextIsPressed }, bubbles: true }));
+        const emitChange = (isPressed: boolean) => {
+            const detail: PressedChangeDetail = { isPressed };
+            buttonElement.dispatchEvent(new CustomEvent("toggle-button:change", { detail }));
+            window.dispatchEvent(new CustomEvent(`toggle-button:change:${toggleButtonId}`, { detail }));
         };
 
-        const toggle = () => toggleVisibility(buttonElement.dataset.state !== "true");
+        const setPressed = (isPressed: boolean) => {
+            const nextState = isPressed ? "pressed" : "released";
+            if (buttonElement.dataset.state === nextState) return;
+
+            buttonElement.dataset.state = nextState;
+            setAccessibility(isPressed);
+
+            slotElements.forEach((element) => element.dataset.toggleButtonSlot = element.dataset.toggleButtonSlot === "visible" ? "hidden" : "visible");
+            emitChange(isPressed);
+        };
+
+        const toggle = () => setPressed(buttonElement.dataset.state !== "pressed");
 
         buttonElement.addEventListener("click", toggle);
-        // window.addEventListener(`toggle-button:toggle:${toggleButtonId}`, toggle);
-        window.addEventListener(`toggle-button:press:${toggleButtonId}`, () => toggleVisibility(true));
-        window.addEventListener(`toggle-button:release:${toggleButtonId}`, () => toggleVisibility(false));
+        window.addEventListener(`toggle-button:press:${toggleButtonId}`, () => setPressed(true));
+        window.addEventListener(`toggle-button:release:${toggleButtonId}`, () => setPressed(false));
     };
 
     document.querySelectorAll<HTMLButtonElement>(".toggle-button").forEach(setupToggleButton);

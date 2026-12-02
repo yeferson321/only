@@ -1,9 +1,6 @@
 ---
-import astroLogo from '../assets/astro.svg';
-import background from '../assets/background.svg';
 import Modal from './ui/common/Modal.astro';
 import Input from './ui/common/Input.astro';
-import ToggleButton from './ui/common/ToggleButton.astro';
 import { IconGoogle, IconX } from './ui/icons/brands';
 import { IconXmark, IconEye, IconEyeSlash } from './ui/icons/outline';
 ---
@@ -16,15 +13,15 @@ import { IconXmark, IconEye, IconEyeSlash } from './ui/icons/outline';
 
 <img src="https://cdn.pixabay.com/photo/2025/08/27/12/43/flower-9799874_1280.jpg" alt="Background" class="w-full  mt-10 " />
 
-<Modal id="signin-modal" verticalPosition="center" overlayColor="rgba(0,0,0,0.3)" offset="2rem" unmount={false}>
+<Modal id="signin-modal" verticalPosition="center" overlayColor="rgba(0,0,0,0.3)" offset="2rem" route="/login" unmount={false}>
 
-	<div class="pt-14 pb-6 px-8 rounded-4xl bg-neutral-800/70 backdrop-blur-2xl backdrop-saturate-125 shadow-md inset-ring inset-ring-white/2 inset-shadow-sm inset-shadow-white/10"> 
+	<div class="pt-16 pb-8 px-8 rounded-4xl bg-neutral-900/90 backdrop-blur-2xl backdrop-saturate-125 shadow-md inset-ring inset-ring-white/2 inset-shadow-sm inset-shadow-white/10"> 
 
-			<button type="button" class="absolute top-5 right-5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
+			<button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
 				<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-white"/>
 			</button>
 
-			<div class="mb-6 space-y-2">
+			<div class="mb-7 space-y-2">
 				<h2 class="text-2xl font-medium text-white text-center">Crea tu cuenta</h2>
 
 				<p class="text-base font-medium text-neutral-300 text-center">¿Ya tienes una cuenta?
@@ -32,27 +29,25 @@ import { IconXmark, IconEye, IconEyeSlash } from './ui/icons/outline';
 				</p>
 			</div>
 
-	
-			<form class="mb-6 space-y-5">
+			<form class="mb-7 space-y-5">
 
 				<Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-white h-14 px-4 rounded-2xl border border-white focus-within:border-blue-500" 
 					label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.5rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
 																																																					
-				<Input id="signin-password" type="password" name="password" autocomplete="current-password" spellcheck={false} class="text-lg text-white h-14 pl-4 pr-13 rounded-2xl border border-white focus-within:border-blue-500" 
+				<!-- <Input id="signin-password" type="password" name="password" autocomplete="current-password" spellcheck={false} class="text-lg text-white h-14 pl-4 pr-13 rounded-2xl border border-white focus-within:border-blue-500" 
 					label={{ labelText: "Tu contraseña", labelSize: "1rem", labelGap: "0.5rem", labelColor: "oklch(62.3% 0.214 259.815)" }} 
 					toggleLabels={{ ariaLabelHidden: "Hide password", ariaLabelVisible: "Show password" }} required>
 					<IconEyeSlash stroke-width="1.6" width="20" height="20" class="stroke-white" data-toggle-button-slot="visible"/> 
 					<IconEye stroke-width="1.6" width="20" height="20" class="stroke-white" data-toggle-button-slot="hidden"/>
-				</Input>
+				</Input> -->
 			
-				<button type="button" class="text-lg font-medium text-white w-full h-12 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-[0.7px_1.3px_2.4px_rgba(255,255,255,0.2),-0.7px_-1.3px_3px_rgba(0,0,0,0.4)] disabled:opacity-70 disabled:cursor-not-allowed disabled:pointer-events-none">
+				<button type="button" class="text-lg font-medium text-white w-full h-12 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-[0.7px_1.3px_2.4px_rgba(255,255,255,0.2),-0.7px_-1.3px_3px_rgba(0,0,0,0.4)] disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" disabled>
 					Siguiente
 	    		</button>
 			
 			</form>
 
-
-			<div class="mb-6 space-y-5">
+			<div class="mb-7 space-y-5">
 
 				<p class="text-base text-white text-center">También puedes usar</p>
 			
