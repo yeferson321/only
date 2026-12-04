@@ -50,13 +50,13 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
 .modal-overlay {
     position: fixed;
     inset: 0px;
-    /* opacity: 0; */
+    opacity: 0;
     /* backdrop-filter: blur(1px); */
-    /* background-color: var(--overlay-color); */
-    /* transition: opacity var(--_transition); */
+    background-color: var(--overlay-color);
+    transition: opacity var(--_transition);
 }
 
-/* .modal[data-state="open"] > .modal-overlay { opacity: 1; } */
+.modal[data-state="open"] > .modal-overlay { opacity: 1; }
 
 /* No captura clics: así llegan al overlay y solo el panel los recibe. */
 .modal-wrapper {
