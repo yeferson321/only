@@ -84,23 +84,26 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
 
 .modal-panel {
     pointer-events: auto;
-    /* transform: translateY(16px);
-    transition: transform var(--_transition); */
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--_transition), transform var(--_transition);
+
+    /* transition: opacity var(--_transition); */
 }
 
 .modal[data-state="open"] .modal-panel {
-    /* transform: none; */
+    opacity: 1;
+    transform: none;
 }
 
 /* El fade lo hace el contenido (el vidrio), no el panel. */
 .modal-panel > :global(*) {
-    /* opacity: 0;
-    transition: opacity var(--_transition); */
+    
 }
 
-.modal[data-state="open"] .modal-panel > :global(*) {
-    /* opacity: 1; */
-}
+/* .modal[data-state="open"] .modal-panel > :global(*) {
+    opacity: 1;
+} */
 </style>
 
 <script>

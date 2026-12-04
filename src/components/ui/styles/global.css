@@ -4,6 +4,13 @@ html, body {
 	height: 100%;
 }
 
+:root {
+    --_transition: 300ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) { :root { --transition-duration: 0ms; } } 
+
+
 /* custom scrollbar */
 @media (pointer: fine) {
     html, body {
@@ -32,4 +39,8 @@ html, body {
         background-clip: padding-box;
         border-width: 0;
     }
+}
+
+.hidden {
+    display: none;
 }
