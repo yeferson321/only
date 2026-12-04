@@ -9,16 +9,3 @@
 .hide-scrollbar::-webkit-scrollbar {
     display: none;
 } */
-
-button {
-    cursor: pointer;
-    transition: scale var(--_transition);
-}
-
-button:hover {
-    scale: 102%;
-}
-
-button:active {
-    scale: 98%;
-}

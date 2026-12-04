@@ -5,13 +5,13 @@ import { IconXmark } from './ui/icons/outline';
 import { IconLoad } from './ui/icons/solid';
 ---
 
-<button type="button" class="p-2.5 rounded-full bg-blue-500/20 hover:bg-blue-500/30 transition-colors duration-300 ease-in-out" data-modal-open="signin-modal" aria-label="Abrir modal de inicio de sesión" aria-haspopup="dialog" aria-expanded="false" aria-controls="signin-modal">
+<button type="button" class="p-2.5 rounded-full " data-modal-open="signin-modal" aria-label="Abrir modal de inicio de sesión" aria-haspopup="dialog" aria-expanded="false" aria-controls="signin-modal">
 	Abrir Modal
 </button>
 
 <Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="2rem" route="/login" unmount={true}>
     
-    <div class="relative h-130 w-70 pt-16 pb-8 px-8 rounded-4xl bg-neutral-900/90 backdrop-blur-2xl backdrop-saturate-125">
+    <div class="relative h-130 w-70 pt-16 pb-8 px-8 rounded-4xl bg-neutral-900/90 ">
 
         <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
 			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-white"/>
