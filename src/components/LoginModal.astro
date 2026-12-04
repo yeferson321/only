@@ -11,8 +11,11 @@ import { IconLoad } from './ui/icons/solid';
 
 <Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="2rem" route="/login" unmount={true}>
     
-    <div class=" h-130 w-70 pt-16 pb-8 px-8 rounded-4xl bg-neutral-900 ">
+    <div class="relative h-130 w-70 pt-16 pb-8 px-8 rounded-4xl bg-neutral-900/90 ">
 
+        <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
+			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-white"/>
+		</button>
 
         <div class="mb-7 space-y-2">
 			<h2 class="text-2xl font-medium text-white text-center">Crea tu cuenta</h2>
