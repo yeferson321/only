@@ -18,6 +18,10 @@ import LoginModal from '@/components/LoginModal.astro';
 
 		<LoginModal/>
 
+		<button type="button" id="theme-button" class="ml-7 text-lg text-neutral-700 dark:text-neutral-300">
+			Cambiar tema
+		</button>
+
 		<div class="p-10 m-10 shadow-glow/5 rounded-3xl bg-gray-50 dark:bg-gray-900">
 
 			<img src="https://cdn.pixabay.com/photo/2025/08/27/12/43/flower-9799874_1280.jpg" alt="Background" class="w-full"/>
@@ -42,12 +46,29 @@ import LoginModal from '@/components/LoginModal.astro';
 	}
 </style>
 
+<script is:inline>
+	window.applyTheme = (isDark) => {
+        const root = document.documentElement;
+        root.classList.toggle("dark", isDark);
+        root.classList.toggle("light", !isDark);
+    };
+
+	const stored = localStorage.getItem("theme");
+    applyTheme(stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+</script>
+
 <script>
-// On page load or when changing themes, best to add inline in `head` to avoid FOUC
-// document.documentElement.classList.toggle("dark",
-//   localStorage.theme === "dark" ||
-//     (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches),
-// );
-// Whenever the user explicitly chooses light mode
-// localStorage.theme = "light";
+	declare global {
+	    interface Window {
+	        applyTheme: (isDark: boolean) => void;
+	    }
+	}
+
+	const themeButton = document.querySelector("#theme-button");
+
+	themeButton?.addEventListener("click", () => {
+	    const isDark = !document.documentElement.classList.contains("dark");
+	    window.applyTheme(isDark);
+	    localStorage.setItem("theme", isDark ? "dark" : "light");
+	});
 </script>

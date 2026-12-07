@@ -51,7 +51,7 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     position: fixed;
     inset: 0px;
     opacity: 0;
-    backdrop-filter: blur(1px);
+    /* backdrop-filter: blur(1px); */
     background-color: var(--overlay-color);
     transition: opacity var(--_transition);
 }
@@ -84,14 +84,22 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
 
 .modal-panel {
     pointer-events: auto;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity var(--_transition), transform var(--_transition);
+    transform: translateY(15px) scale(85%);
+    transition: transform var(--_transition);
 }
 
 .modal[data-state="open"] .modal-panel {
-    opacity: 1;
     transform: none;
+}
+
+/* El fade lo hace el contenido (el vidrio), no el panel. */
+.modal-panel > :global(*) {
+    opacity: 0;
+    transition: opacity var(--_transition);
+}
+
+.modal[data-state="open"] .modal-panel > :global(*) {
+    opacity: 1;
 }
 </style>
 
@@ -107,13 +115,13 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
         const panelElement = modalElement.querySelector<HTMLDivElement>(".modal-panel");
         if (!overlayElement || !panelElement) throw new Error(`Modal "${modalId}": component internal element(s) .modal-overlay or .modal-panel not found.`);
 
+        const openButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-open="${modalId}"]`);
+        const closeButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-close="${modalId}"]`);
+        const focusableElement = modalElement.querySelector<HTMLElement>(`[data-modal-autofocus="${modalId}"]`);
+
         const shouldUnmount = unmount === "true";
         shouldUnmount ? removeElement(modalElement) : appendChildElement(modalElement);
 
-        const openButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-open="${modalId}"]`);
-        const closeButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-close="${modalId}"]`);
-        
-        const focusableElement = modalElement.querySelector<HTMLElement>(`[data-modal-autofocus="${modalId}"]`);
         let lastFocusedElement: HTMLElement | null = null;
 
         const setAccessibility = (isOpen: boolean) => {
