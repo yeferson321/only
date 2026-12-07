@@ -23,7 +23,7 @@ import { IconLoad } from './ui/icons/solid';
 			<div class="">
 				<p class="text-lg text-gray-700 dark:text-gray-300">¿Ya tienes una cuenta?</p>
             
-            	<button class="text-lg text-gray-900 dark:text-gray-50 underline underline-offset-2 decoration-1">Inicia sesión</button>
+            	<button class="text-lg underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Inicia sesión</button>
 			</div>
 
 		</div>
@@ -33,12 +33,14 @@ import { IconLoad } from './ui/icons/solid';
 		    <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-900 dark:text-gray-50 h-13.5 px-4 rounded-2xl border border-gray-900 dark:border-gray-50 focus-within:border-blue-600" 
 				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(54.6% 0.245 262.881)" }} required/>
 
-			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-13 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-full-dark disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario">
+			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-13 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-full-dark disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario" disabled>
                 <span class="text-lg font-medium text-gray-50" data-toggle-button-slot="visible">Siguiente</span>
-                <IconLoad width="34" height="34" class="fill-gray-50" data-toggle-button-slot="hidden"/>
+                <IconLoad width="36" height="36" class="fill-gray-50" data-toggle-button-slot="hidden"/>
             </ToggleButton>
 
 		</form>
+
+		<p class="text-sm text-center text-gray-700 dark:text-gray-300">Al continuar, aceptas nuestras <a href="/terms" class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Condiciones de Uso</a> • <a href="/terms" class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Política de Privacidad</a></p>
 
     </div>
 
