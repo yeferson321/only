@@ -36,8 +36,7 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     </div>
 </div>
 
-
-<style is:global>
+<style>
 .modal {
     display: none;
     position: relative;
@@ -94,12 +93,12 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
 }
 
 /* El fade lo hace el contenido (el vidrio), no el panel. */
-.modal-panel > * {
+.modal-panel > :global(*) {
     opacity: 0;
     transition: opacity var(--_transition);
 }
 
-.modal[data-state="open"] .modal-panel > * {
+.modal[data-state="open"] .modal-panel > :global(*) {
     opacity: 1;
 }
 </style>
