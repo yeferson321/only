@@ -14,13 +14,15 @@
 
 
 @theme {
-    --shadow-glow: 0 0 10px rgb(0 0 0 / 40%);
+    --radius-5xl: 40px;
+
+    --shadow-full: 0 0 10px rgb(0 0 0 / 40%);
     
-    --inset-shadow-glass:
+    --inset-shadow-full:
         inset 0.7px 1.3px 2.4px rgb(255 255 255 / 80%),
         inset -0.7px -1.3px 3px rgb(0 0 0 / 15%);
 
-    --inset-shadow-glass-dark:
+    --inset-shadow-full-dark:
         inset 0.7px 1.3px 2.4px rgb(255 255 255 / 20%),
         inset -0.7px -1.3px 3px rgb(0 0 0 / 40%);
 }
