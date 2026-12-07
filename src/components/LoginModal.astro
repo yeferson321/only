@@ -11,19 +11,30 @@ import { IconLoad } from './ui/icons/solid';
 
 <Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="2rem" route="/login" unmount={true}>
     
-    <div class="relative h-130 w-70 pt-16 pb-8 px-8 rounded-4xl bg-neutral-900/90 backdrop-blur-2xl backdrop-saturate-125">
+    <div class="relative pt-16 pb-8 px-8 rounded-4xl bg-gray-50/70 dark:bg-gray-900/70 backdrop-blur-2xl backdrop-saturate-125 shadow-glow inset-shadow-glass dark:inset-shadow-glass-dark">
 
         <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
-			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-white"/>
+			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-neutral-800 dark:stroke-neutral-50"/>
 		</button>
 
-        <div class="mb-7 space-y-2">
-			<h2 class="text-2xl font-medium text-white text-center">Crea tu cuenta</h2>
+        <div class="mb-7 space-y-2 text-center">
+			<h2 class="text-2xl font-medium text-neutral-800 dark:text-neutral-50">Crea tu cuenta</h2>
 
-			<p class="text-base font-medium text-neutral-300 text-center">¿Ya tienes una cuenta?
-				<br><button class="underline text-white">Inicia sesión</button>
-			</p>
+			<div class="">
+				<p class="text-lg text-neutral-700 dark:text-neutral-300">¿Ya tienes una cuenta?</p>
+            
+            	<button class="text-lg text-neutral-800 dark:text-neutral-50 underline">Inicia sesión</button>
+			</div>
+
 		</div>
+
+
+		<form class="mb-7 space-y-4.5">
+
+		    <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-neutral-800 dark:text-white h-14 px-4 rounded-2xl border border-neutral-800 dark:border-white focus-within:border-blue-500" 
+				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
+
+		</form>
 
     </div>
 

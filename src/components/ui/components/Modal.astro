@@ -87,23 +87,12 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     opacity: 0;
     transform: translateY(16px);
     transition: opacity var(--_transition), transform var(--_transition);
-
-    /* transition: opacity var(--_transition); */
 }
 
 .modal[data-state="open"] .modal-panel {
     opacity: 1;
     transform: none;
 }
-
-/* El fade lo hace el contenido (el vidrio), no el panel. */
-.modal-panel > :global(*) {
-    
-}
-
-/* .modal[data-state="open"] .modal-panel > :global(*) {
-    opacity: 1;
-} */
 </style>
 
 <script>
@@ -124,7 +113,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
         const openButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-open="${modalId}"]`);
         const closeButtonElements = document.querySelectorAll<HTMLElement>(`[data-modal-close="${modalId}"]`);
         
-            console.log(closeButtonElements)
         const focusableElement = modalElement.querySelector<HTMLElement>(`[data-modal-autofocus="${modalId}"]`);
         let lastFocusedElement: HTMLElement | null = null;
 
