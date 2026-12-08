@@ -1,0 +1,166 @@
+---
+/*
+ * Popover accesible.
+ * - Abrir: botón con `data-popover-open="<id>"` o evento `popover:show:<id>`.
+ * - Cerrar: `data-popover-close` dentro del popover, clic en el overlay, Escape o evento `popover:hide:<id>`.
+ * - Foco inicial: elemento con `data-popover-autofocus` (si no hay, el propio popover).
+ * - Requiere un elemento con id `<id>-title` (lo usa `aria-labelledby`).
+ */
+
+import './styles.css';
+
+interface Props {
+    id: string;
+    class?: string;
+    
+    verticalPosition?: 'top' | 'center' | 'bottom';
+    /** Espacio entre el panel y el borde de la pantalla (se aplica como `padding`). */
+    offset?: string;
+    /** Quita el popover del DOM mientras está cerrado. @default false */
+    unmount?: boolean;
+};
+
+const { id, class: className, verticalPosition = 'center', offset, unmount = false } = Astro.props;
+---
+
+<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="open" data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-popover="true" aria-hidden="true">
+    <div class="popover-wrapper">
+        <div class="popover-positioner" style={offset && `--offset: ${offset};`}>
+            <div class="popover-panel">
+                <slot/>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.popover {
+    display: none;
+    position: relative;
+    z-index: 50;
+}
+
+.popover:not([data-state="closed"]) {
+    display: block;
+}
+
+
+/* No captura clics: así llegan al overlay y solo el panel los recibe. */
+.popover-wrapper {
+    position: fixed;
+    width: 100vw;
+    inset: 0px;
+    z-index: 50;
+    width: 100vw;
+    overflow-y: auto;
+    pointer-events: none;
+}
+
+.popover-positioner {
+    display: flex;
+    justify-content: center;
+    align-items: var(--align-items);
+    padding: var(--offset);
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.popover[data-vertical="top"] .popover-positioner { --align-items: flex-start; }
+.popover[data-vertical="center"] .popover-positioner { --align-items: center; }
+.popover[data-vertical="bottom"] .popover-positioner { --align-items: flex-end; }
+
+.popover[data-vertical="bottom"] .popover-wrapper {
+    top: auto;
+    max-height: 100%;
+    padding-top: 4rem;
+    box-sizing: border-box;
+}
+
+.popover-panel {
+    pointer-events: auto;
+    transform: translateY(15px) scale(85%);
+    transition: transform var(--_transition);
+}
+
+.popover[data-state="open"] .popover-panel {
+    transform: none;
+}
+
+/* El fade lo hace el contenido (el vidrio), no el panel. */
+.popover-panel > :global(*) {
+    opacity: 0;
+    transition: opacity var(--_transition);
+}
+
+.popover[data-state="open"] .popover-panel > :global(*) {
+    opacity: 1;
+}
+</style>
+
+<script>
+    import type { OpenChangeDetail } from './types.ts';
+    import { appendChildElement, removeElement } from '../utils/overlay';
+
+    const setupPopover = (popoverElement: HTMLDivElement) => {
+        const { popoverId, unmount } = popoverElement.dataset;
+        if (!popoverId) throw new Error('Missing "data-popover-id" attribute on Popover component');
+
+        const panelElement = popoverElement.querySelector<HTMLDivElement>(".popover-panel");
+        if (!panelElement) throw new Error(`Popover "${popoverId}": component internal element .popover-panel not found.`);
+
+        const openButtonElements = document.querySelectorAll<HTMLElement>(`[data-popover-open="${popoverId}"]`);
+        const closeButtonElements = document.querySelectorAll<HTMLElement>(`[data-popover-close="${popoverId}"]`);
+        const focusableElement = popoverElement.querySelector<HTMLElement>(`[data-popover-autofocus="${popoverId}"]`);
+
+        const shouldUnmount = unmount === "true";
+        shouldUnmount ? removeElement(popoverElement) : appendChildElement(popoverElement);
+
+        const setAccessibility = (isOpen: boolean) => {
+            popoverElement.dataset.state = isOpen ? "open" : "closed";
+            popoverElement.setAttribute("aria-hidden", String(!isOpen));
+            openButtonElements.forEach((openButtonElement) => openButtonElement.setAttribute("aria-expanded", String(isOpen)));
+        };
+
+        const emitChange = (isOpen: boolean) => {
+            const detail: OpenChangeDetail = { isOpen };
+            popoverElement.dispatchEvent(new CustomEvent("popover:change", { detail }));
+            window.dispatchEvent(new CustomEvent(`popover:change:${popoverId}`, { detail }));
+        };
+
+        const showPopover = () => {
+            if (popoverElement.dataset.state !== "closed") return;
+        
+            if (shouldUnmount) appendChildElement(popoverElement);
+
+            popoverElement.dataset.state = "opening";
+
+            getComputedStyle(panelElement).transform;
+            setAccessibility(true);
+            emitChange(true);
+           
+            (focusableElement || popoverElement).focus({ preventScroll: true });
+        };
+
+        const hidePopover = () => {
+            if (popoverElement.dataset.state !== "open") return;
+
+            popoverElement.dataset.state = "closing";
+
+    
+            const animations = panelElement.getAnimations({ subtree: true });
+
+            Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
+                setAccessibility(false);
+                emitChange(false);
+                if (shouldUnmount) removeElement(popoverElement);
+            });
+        };
+     
+        openButtonElements.forEach((button) => button.addEventListener("click", showPopover));
+        closeButtonElements.forEach((button) => button.addEventListener("click", hidePopover));
+        window.addEventListener(`popover:show:${popoverId}`, showPopover);
+        window.addEventListener(`popover:hide:${popoverId}`, hidePopover);
+    };
+
+    document.querySelectorAll<HTMLDivElement>(".popover").forEach(setupPopover);
+</script>
