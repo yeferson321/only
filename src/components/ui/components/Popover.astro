@@ -24,7 +24,7 @@ interface Props {
 const { id, class: className, verticalPosition = 'bottom', open = false, offset, unmount = false } = Astro.props;
 ---
 
-<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="closed" data-open={String(open)} data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-popover="true" aria-hidden="true">
+<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="closed" data-open={String(open)} data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-hidden="true">
     <div class="popover-wrapper">
         <div class="popover-positioner" style={offset && `--offset: ${offset};`}>
             <div class="popover-panel">
