@@ -20,11 +20,22 @@ import CookiesModal from '@/components/CookiesModal.astro';
 	</head>
 	<body style="height:3000px" class="bg-gray-100 dark:bg-gray-950">
 
-		<LoginModal/>
+		
+		<div class="relative rounded-3xl bg-gray-50 dark:bg-gray-900">
+			
+    		<div class="absolute space-x-3 inset-0 z-10 p-7">
+			
+    		    <LoginModal/>
+			
+    		    <button type="button" id="theme-button" class="text-lg text-neutral-700 dark:text-neutral-300">
+    		        Cambiar tema
+    		    </button>
+			
+    		</div>
 
-		<button type="button" id="theme-button" class="ml-7 text-lg text-neutral-700 dark:text-neutral-300">
-			Cambiar tema
-		</button>
+			<img src="https://cdn.pixabay.com/photo/2025/08/27/12/43/flower-9799874_1280.jpg" alt="Background" class="block w-full"/>
+
+		</div>	
 
 		<div class="p-10 m-10 shadow-glow/5 rounded-3xl bg-gray-50 dark:bg-gray-900">
 

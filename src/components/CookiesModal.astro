@@ -3,27 +3,31 @@ import { Popover } from './ui/components';
 import { IconXmark } from './ui/icons/outline';
 ---
 
-<Popover id="cookies-modal" verticalPosition="bottom" open={true} unmount={false}>
+<Popover id="cookies-modal" verticalPosition="bottom" offset='2rem' open={true} unmount={false}>
 
-	<div class="relative p-8 rounded-t-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-2xl backdrop-saturate-125 shadow-top inset-shadow-top dark:inset-shadow-top-dark">
+	<div class="relative p-8 max-w-100 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-100 shadow-full inset-shadow-full dark:inset-shadow-full-dark">
 		
 	 
-        <div class="mb-7 space-y-2 text-center">
-            <h2 id="cookies-modal-title" class="text-2xl font-medium text-gray-900 dark:text-gray-50">Tu privacidad importa</h2>
+        <div class="mb-7 space-y-2">
+            <h2 id="cookies-modal-title" class=" text-2xl font-medium text-gray-900 dark:text-gray-50">Tu privacidad importa</h2>
 
-            <p class="text-sm text-gray-700 dark:text-gray-300">
-                Usamos cookies esenciales para garantizar el funcionamiento del sitio. Con tu permiso usaremos otras para recordar tus preferencias, analizar el uso del sitio y personalizar la publicidad. Puedes aceptarlas, rechazarlas o configurarlas y cambiar tu decisión en cualquier momento.{" "}
+            <p class="text-sm text-gray-700 dark:text-gray-200">
+                Usamos cookies propias y de terceros, necesarias para el funcionamiento del sitio. Con tu consentimiento, utilizamos cookies opcionales para personalizar el contenido y analizar el uso del sitio. Puedes aceptarlas, rechazarlas, configurarlas o retirar tu consentimiento en cualquier momento. {" "}
                 <a href="/privacy-policy" class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Política de cookies</a>
             </p>
         </div>
  
-        <div class="space-y-4.5">
-            <button type="submit" class="text-lg font-medium text-center text-gray-50 w-full h-13 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-full-dark" data-popover-close="cookies-modal" aria-label="Acceptar Cookies">
-                Aceptar cookies
+        <div class="space-y-3.5">
+            <button type="submit" class="text-base font-medium text-center text-gray-50 w-full h-12 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-full-dark" data-popover-close="cookies-modal" aria-label="Acceptar Cookies">
+                Aceptar todas
             </button>
 
-            <button type="submit" class="text-lg font-medium text-center text-gray-900 dark:text-gray-50 w-full" data-popover-close="cookies-modal" aria-label="Rechazar Cookies">
-                Rechazar cookies
+            <button type="submit" class="text-base font-medium text-center text-gray-900 w-full h-12 px-4 rounded-3xl bg-gray-50 shadow-md inset-shadow-full-dark" data-popover-close="cookies-modal" aria-label="Rechazar Cookies">
+                Rechazar opcionales
+            </button>
+
+            <button type="submit" class="text-base font-medium text-center underline underline-offset-2 decoration-1 text-gray-900 dark:text-gray-50 w-full" data-popover-close="cookies-modal" aria-label="Configurar Cookies">
+                Manage Cookie Settings
             </button>
         </div>
 

@@ -54,6 +54,12 @@ const { id, class: className, verticalPosition = 'bottom', open = false, offset,
     width: 100vw;
     overflow-y: auto;
     pointer-events: none;
+
+    
+    top: auto;
+    max-height: 100%;
+    padding-top: 4rem;
+    box-sizing: border-box;
 }
 
 .popover-positioner {
@@ -67,19 +73,7 @@ const { id, class: className, verticalPosition = 'bottom', open = false, offset,
 
 .popover[data-vertical="top"] .popover-positioner { --align-items: flex-start; }
 .popover[data-vertical="center"] .popover-positioner { --align-items: center; }
-
-.popover[data-vertical="bottom"] {
-    .popover-positioner { 
-        --align-items: flex-end; 
-    }
-
-    .popover[data-vertical="bottom"] .popover-wrapper {
-        top: auto;
-        max-height: 100%;
-        padding-top: 4rem;
-        box-sizing: border-box;
-    }
-}
+.popover[data-vertical="bottom"] .popover-positioner { --align-items: flex-end; }
 
 .popover-panel {
     pointer-events: auto;
