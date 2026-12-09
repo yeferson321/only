@@ -24,7 +24,7 @@ interface Props {
 const { id, class: className, verticalPosition = 'bottom', open = false, offset, unmount = false } = Astro.props;
 ---
 
-<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="closed" data-open={String(open)} data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-hidden="true">
+<div id={id} class:list={["popover", className]} data-popover-id={id} data-state={open ? "open" : "closed"} data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-hidden="true">
     <div class="popover-wrapper">
         <div class="popover-positioner" style={offset && `--offset: ${offset};`}>
             <div class="popover-panel">
@@ -107,7 +107,7 @@ const { id, class: className, verticalPosition = 'bottom', open = false, offset,
     import { appendChildElement, removeElement } from '../utils/overlay';
 
     const setupPopover = (popoverElement: HTMLDivElement) => {
-        const { popoverId, open, unmount } = popoverElement.dataset;
+        const { popoverId, state, unmount } = popoverElement.dataset;
         if (!popoverId) throw new Error('Missing "data-popover-id" attribute on Popover component');
 
         const panelElement = popoverElement.querySelector<HTMLDivElement>(".popover-panel");
@@ -117,8 +117,9 @@ const { id, class: className, verticalPosition = 'bottom', open = false, offset,
         const closeButtonElements = document.querySelectorAll<HTMLElement>(`[data-popover-close="${popoverId}"]`);
         const focusableElement = popoverElement.querySelector<HTMLElement>(`[data-popover-autofocus="${popoverId}"]`);
 
+        const isOpenOnLoad = state === "open";
         const shouldUnmount = unmount === "true";
-        shouldUnmount ? removeElement(popoverElement) : appendChildElement(popoverElement);
+        shouldUnmount && !isOpenOnLoad ? removeElement(popoverElement) : appendChildElement(popoverElement);
 
         const setAccessibility = (isOpen: boolean) => {
             popoverElement.dataset.state = isOpen ? "open" : "closed";
@@ -165,7 +166,7 @@ const { id, class: className, verticalPosition = 'bottom', open = false, offset,
         closeButtonElements.forEach((button) => button.addEventListener("click", hidePopover));
         window.addEventListener(`popover:show:${popoverId}`, showPopover);
         window.addEventListener(`popover:hide:${popoverId}`, hidePopover);
-        if (open === "true") showPopover();
+        if (isOpenOnLoad) setAccessibility(true);
     };
 
     document.querySelectorAll<HTMLDivElement>(".popover").forEach(setupPopover);
