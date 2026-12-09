@@ -12,18 +12,19 @@ import './styles.css';
 interface Props {
     id: string;
     class?: string;
-    
     verticalPosition?: 'top' | 'center' | 'bottom';
+    /** Abre el popover al cargar la página. @default false */
+    open?: boolean;
     /** Espacio entre el panel y el borde de la pantalla (se aplica como `padding`). */
     offset?: string;
     /** Quita el popover del DOM mientras está cerrado. @default false */
     unmount?: boolean;
 };
 
-const { id, class: className, verticalPosition = 'center', offset, unmount = false } = Astro.props;
+const { id, class: className, verticalPosition = 'bottom', open = false, offset, unmount = false } = Astro.props;
 ---
 
-<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="open" data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-popover="true" aria-hidden="true">
+<div id={id} class:list={["popover", className]} data-popover-id={id} data-state="closed" data-open={String(open)} data-vertical={verticalPosition} data-unmount={String(unmount)} aria-labelledby={`${id}-title`} tabindex="-1" role="dialog" aria-popover="true" aria-hidden="true">
     <div class="popover-wrapper">
         <div class="popover-positioner" style={offset && `--offset: ${offset};`}>
             <div class="popover-panel">
@@ -43,7 +44,6 @@ const { id, class: className, verticalPosition = 'center', offset, unmount = fal
 .popover:not([data-state="closed"]) {
     display: block;
 }
-
 
 /* No captura clics: así llegan al overlay y solo el panel los recibe. */
 .popover-wrapper {
@@ -67,13 +67,18 @@ const { id, class: className, verticalPosition = 'center', offset, unmount = fal
 
 .popover[data-vertical="top"] .popover-positioner { --align-items: flex-start; }
 .popover[data-vertical="center"] .popover-positioner { --align-items: center; }
-.popover[data-vertical="bottom"] .popover-positioner { --align-items: flex-end; }
 
-.popover[data-vertical="bottom"] .popover-wrapper {
-    top: auto;
-    max-height: 100%;
-    padding-top: 4rem;
-    box-sizing: border-box;
+.popover[data-vertical="bottom"] {
+    .popover-positioner { 
+        --align-items: flex-end; 
+    }
+
+    .popover[data-vertical="bottom"] .popover-wrapper {
+        top: auto;
+        max-height: 100%;
+        padding-top: 4rem;
+        box-sizing: border-box;
+    }
 }
 
 .popover-panel {
@@ -102,7 +107,7 @@ const { id, class: className, verticalPosition = 'center', offset, unmount = fal
     import { appendChildElement, removeElement } from '../utils/overlay';
 
     const setupPopover = (popoverElement: HTMLDivElement) => {
-        const { popoverId, unmount } = popoverElement.dataset;
+        const { popoverId, open, unmount } = popoverElement.dataset;
         if (!popoverId) throw new Error('Missing "data-popover-id" attribute on Popover component');
 
         const panelElement = popoverElement.querySelector<HTMLDivElement>(".popover-panel");
@@ -160,6 +165,7 @@ const { id, class: className, verticalPosition = 'center', offset, unmount = fal
         closeButtonElements.forEach((button) => button.addEventListener("click", hidePopover));
         window.addEventListener(`popover:show:${popoverId}`, showPopover);
         window.addEventListener(`popover:hide:${popoverId}`, hidePopover);
+        if (open === "true") showPopover();
     };
 
     document.querySelectorAll<HTMLDivElement>(".popover").forEach(setupPopover);
