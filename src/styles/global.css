@@ -2,34 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* hide-scrollbar */
-/* .hide-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
-} */
-
-
 @theme {
     --radius-5xl: 40px;
 
-    --shadow-top: 0 -5px 15px -5px rgb(0 0 0 / 30%);
-    --shadow-full: 0 0 15px rgb(0 0 0 / 30%);
+    --shadow-top: 0 -5px 15px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+
+    --shadow-full: 0 0px 15px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     
-    --inset-shadow-top:
-        inset 0 1.3px 3px -1px rgb(0 0 0 / 35%);
-
-    --inset-shadow-top-dark:
-        inset 0 1.3px 3px -1px rgb(255 255 255 / 20%);
-
-    --inset-shadow-full:
-        inset 0.7px 1.3px 3px rgb(0 0 0 / 35%),
-        inset -0.7px -1.3px 3px rgb(255 255 255 / 80%);
-
-    --inset-shadow-full-dark:
-        inset 0.7px 1.3px 3px rgb(255 255 255 / 20%),
-        inset -0.7px -1.3px 3px rgb(0 0 0 / 35%);
+    --inset-shadow-full: inset 0 0 6px var(--tw-inset-shadow-color, rgb(0 0 0 / 0.05));
 }

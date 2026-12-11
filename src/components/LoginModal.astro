@@ -5,40 +5,67 @@ import { IconXmark } from './ui/icons/outline';
 import { IconLoad } from './ui/icons/solid';
 ---
 
-<button type="button" class="text-lg text-neutral-700 dark:text-neutral-300" data-modal-open="signin-modal" aria-label="Abrir modal de inicio de sesión" aria-haspopup="dialog" aria-expanded="false" aria-controls="signin-modal">
+<button type="button" class="text-lg text-gray-600 dark:text-gray-300" data-modal-open="signin-modal" aria-label="Abrir modal de inicio de sesión" aria-haspopup="dialog" aria-expanded="false" aria-controls="signin-modal">
 	Abrir Modal
 </button>
 
-<Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="2.5rem" route="/login" unmount={true}>
+<Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="1.8rem" route="/login" unmount={true}>
     
-    <div class="relative pt-16 pb-8 px-8 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-100 shadow-full inset-shadow-full dark:inset-shadow-full-dark">
+    <div class="relative pt-16 pb-8 px-8 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-100 shadow-full inset-shadow-full inset-shadow-gray-900/50 dark:inset-shadow-gray-900">
 
         <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
-			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-gray-700 dark:stroke-gray-50"/>
+			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-gray-600 dark:stroke-gray-50"/>
 		</button>
 		
-        <div class="mb-7 space-y-2 text-center">
-			<h2 id="signin-modal-title" class="text-2xl font-medium text-gray-900 dark:text-gray-50">Crea tu cuenta</h2>
+        <div class="mb-6 space-y-2 text-center">
+			<h2 id="signin-modal-title" class="text-2xl font-medium text-gray-800 dark:text-gray-50">Crea tu cuenta</h2>
 
-			<p class="text-base text-gray-700 dark:text-gray-200">
-				¿Ya tienes una cuenta?{" "}
-				<button class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Inicia sesión</button>
+			<p class="text-base text-gray-600 dark:text-gray-300">
+				¿Ya tienes una cuenta?{" "}<br>
+				<button class="ms-1 underline underline-offset-2 decoration-[0.5px] text-lg font-medium text-gray-800 dark:text-gray-50">Inicia sesión</button>
 			</p>
 		</div>
 
-		<form class="mb-7 space-y-4.5">
+		<form class="mb-6 space-y-4.5">
 
-		    <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-900 dark:text-gray-50 h-13.5 px-4 rounded-2xl border border-gray-900 dark:border-gray-50 focus-within:border-blue-600" 
-				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(54.6% 0.245 262.881)" }} required/>
+		    <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-800 dark:text-gray-50 h-14 px-4 rounded-2xl border border-gray-800 dark:border-gray-50 focus-within:border-blue-500" 
+				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
 
-			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-13 px-4 rounded-3xl bg-blue-600 shadow-md inset-shadow-full-dark disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario" disabled>
+				 <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-800 dark:text-gray-50 h-14 px-4 rounded-2xl border border-gray-800 dark:border-gray-50 focus-within:border-blue-500" 
+				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
+
+			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-12.5 px-4 rounded-3xl bg-blue-500 shadow-full inset-shadow-full inset-shadow-blue-900/50 dark:inset-shadow-blue-900 disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario" disabled>
                 <span class="text-lg font-medium text-gray-50" data-toggle-button-slot="visible">Siguiente</span>
                 <IconLoad width="36" height="36" class="fill-gray-50" data-toggle-button-slot="hidden"/>
             </ToggleButton>
 
 		</form>
 
-		<p class="text-sm text-center text-gray-700 dark:text-gray-200">Al continuar, aceptas nuestras <a href="/terms" class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Condiciones de Uso</a> • <a href="/terms" class="underline underline-offset-2 decoration-1 font-medium text-gray-900 dark:text-gray-50">Política de Privacidad</a></p>
+		<p class="mb-6 text-sm text-center text-gray-600 dark:text-gray-300">
+			Al registrarte, aceptas nuestros{" "}
+			<a href="/terms" class="underline underline-offset-2 decoration-[0.5px] font-medium text-gray-800 dark:text-gray-50">
+				Términos de servicio
+			</a>
+			{" "}y{" "}
+			<a href="/terms" class="underline underline-offset-2 decoration-[0.5px] font-medium text-gray-800 dark:text-gray-50">
+				Política de Privacidad
+			</a>
+			, y confirmas que tienes al menos 18 años y la mayoría de edad en tu jurisdicción.
+		</p>
+
+		<div class="space-y-3.5">
+
+        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50 inset-shadow-full inset-shadow-gray-900/20 dark:inset-shadow-gray-900/50" aria-label="Continuar con Google">
+        	    <IconGoogle width="20" height="20"/>
+				<span class="text-base font-medium text-gray-600">Continuar con Google</span>
+        	</button>
+						
+        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50 inset-shadow-full inset-shadow-gray-900/20 dark:inset-shadow-gray-900/50" aria-label="Continuar con X">
+        	    <IconX width="20" height="20"/>
+				<span class="text-base font-medium text-gray-600">Continuar con X</span>
+        	</button>
+
+        </div>
 
     </div>
 
