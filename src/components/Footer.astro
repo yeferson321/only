@@ -1,0 +1,80 @@
+---
+import LanguageSwitcherModal from './LanguageSwitcherModal.astro';
+import { IconChevronDown, IconLanguage } from './ui/icons/outline';
+
+const currentYear = new Date().getFullYear();
+---
+<footer class="">
+
+    <div class="mx-auto w-full max-w-4xl p-4 py-6 lg:py-8 space-y-4.5">
+
+         <nav aria-label="Información y recursos">
+
+            <ul class="text-sm text-gray-600 dark:text-gray-300 flex flex-wrap justify-center items-center gap-y-2 gap-x-4.5">
+
+                <li>
+                    <a href="/about" class="underline underline-offset-2 decoration-[0.5px]">Acerca de</a>
+                </li>
+
+                <li>
+                    <a href="/help" class="underline underline-offset-2 decoration-[0.5px]">Ayuda</a>
+                </li>
+
+                <li>
+                    <a href="/help/contact" class="underline underline-offset-2 decoration-[0.5px]">Contáctenos</a>
+                </li>
+
+                <li>
+                    <a href="/help/legal/cookie-policy" class="underline underline-offset-2 decoration-[0.5px]">Cookies</a>
+                </li>
+
+                <li>
+                    <a href="/help/legal/anti-trafficking-statement" class="underline underline-offset-2 decoration-[0.5px]">Declaración contra la trata de personas</a>
+                </li>
+
+                <li>
+                    <a href="/help/legal/dmca" class="underline underline-offset-2 decoration-[0.5px]">DMCA</a>
+                </li>
+
+            </ul>
+        </nav>
+            
+        <button type="button" class="text-lg text-gray-800 dark:text-gray-50 w-full flex justify-center items-center gap-2" data-modal-open="language-switcher-modal" aria-label="Abrir modal de cambio de idioma" aria-haspopup="dialog" aria-expanded="false" aria-controls="language-switcher-modal">
+
+            <IconLanguage stroke-width="1.6" width="20" height="20" class="stroke-gray-800 dark:stroke-gray-50"/>
+
+            Español
+
+            <IconChevronDown stroke-width="1.6" width="20" height="20" class="stroke-gray-800 dark:stroke-gray-50"/>
+
+        </button>
+
+        <LanguageSwitcherModal id="language-switcher-modal"/>
+        
+        <nav aria-label="Privacidad y condiciones legales">
+
+            <ul class="text-sm text-gray-800 dark:text-gray-50 flex flex-wrap justify-center items-center gap-y-2 gap-x-4.5">
+
+                <li>
+                    <button type="button" class="underline underline-offset-2 decoration-[0.5px]">Configuración de cookies</button>
+                </li>
+
+                <li>
+                    <a href="/help/legal/privacy-policy" class="underline underline-offset-2 decoration-[0.5px]">Privacidad</a>
+                </li>
+
+                <li>
+                    <a href="/help/legal/terms-of-service" class="underline underline-offset-2 decoration-[0.5px]">Términos de servicio</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <p class="text-sm text-center text-gray-600 dark:text-gray-300">
+            Copyright © {currentYear} Only. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>

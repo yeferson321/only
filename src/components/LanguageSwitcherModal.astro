@@ -1,0 +1,47 @@
+---
+import { Modal } from './ui/components';
+import { IconXmark } from './ui/icons/outline';
+
+interface Props {
+    id: string;
+};
+
+const { id } = Astro.props;
+
+export const locales = [
+    { code: "ar", language: "العربية" },
+    { code: "zh", language: "中文" },
+    { code: "es", language: "Español" },
+    { code: "fr", language: "Français" },
+    { code: "hi", language: "हिन्दी" },
+    { code: "en", language: "English" },
+    { code: "it", language: "Italiano" },
+    { code: "ja", language: "日本語" },
+    { code: "pt", language: "Português" },
+    { code: "ru", language: "Русский" },
+] as const;
+---
+
+<Modal id={id} class="w-full max-w-md" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="1.8rem" route="/language" unmount={true}>
+    
+    <div class="min-w-full relative pt-16 pb-8 px-8 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-200 shadow-full inset-shadow-full/40 dark:inset-shadow-full/20">
+
+        <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close={id} aria-label="Cerrar modal de cambio de idioma">
+			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-gray-600 dark:stroke-gray-50"/>
+		</button>
+		
+		<h2 id={`${id}-title`} class="mb-6 text-2xl font-medium text-center text-gray-800 dark:text-gray-50">Cambia tu idioma</h2>
+
+		<nav class="grid grid-cols-2 gap-2 text-base font-medium text-gray-800 dark:text-gray-50" aria-label="Language selector">
+
+			{ locales.map(({ code, language }) => (
+        		<a href="" class="h-12.5 px-4 flex items-center justify-center rounded-2xl bg-gray-50/60 dark:bg-gray-50/10 inset-shadow-full/10 dark:inset-shadow-full/40" lang={code}>
+        			{language}
+        		</a>
+        	))}
+
+		</nav>
+
+    </div>
+
+</Modal>

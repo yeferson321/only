@@ -9,9 +9,9 @@ import { IconLoad } from './ui/icons/solid';
 	Abrir Modal
 </button>
 
-<Modal id="signin-modal" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="1.8rem" route="/login" unmount={true}>
+<Modal id="signin-modal" class="w-full max-w-md" overlayColor="rgba(0,0,0,0.3)" verticalPosition="center" offset="1.8rem" route="/login" unmount={true}>
     
-    <div class="relative pt-16 pb-8 px-8 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-100 shadow-full inset-shadow-full inset-shadow-gray-900/50 dark:inset-shadow-gray-900">
+    <div class="relative pt-16 pb-8 px-8 rounded-5xl bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-100 shadow-full inset-shadow-full/40 dark:inset-shadow-full/20">
 
         <button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close="signin-modal" aria-label="Cerrar modal de inicio de sesión">
 			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-gray-600 dark:stroke-gray-50"/>
@@ -31,11 +31,11 @@ import { IconLoad } from './ui/icons/solid';
 		    <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-800 dark:text-gray-50 h-14 px-4 rounded-2xl border border-gray-800 dark:border-gray-50 focus-within:border-blue-500" 
 				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
 
-				 <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-800 dark:text-gray-50 h-14 px-4 rounded-2xl border border-gray-800 dark:border-gray-50 focus-within:border-blue-500" 
-				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/>
+				 <!-- <Input id="signin-email" type="email" name="email" autocomplete="email" spellcheck={false} class="text-lg text-gray-800 dark:text-gray-50 h-14 px-4 rounded-2xl border border-gray-800 dark:border-gray-50 focus-within:border-blue-500" 
+				label={{ labelText: "Tu correo electrónico", labelSize: "1rem", labelGap: "0.4rem", labelColor: "oklch(62.3% 0.214 259.815)" }} required/> -->
 
-			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-12.5 px-4 rounded-3xl bg-blue-500 shadow-full inset-shadow-full inset-shadow-blue-900/50 dark:inset-shadow-blue-900 disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario" disabled>
-                <span class="text-lg font-medium text-gray-50" data-toggle-button-slot="visible">Siguiente</span>
+			<ToggleButton id="signin-submit-button" type="submit" class="w-full flex items-center justify-center h-12.5 px-4 rounded-3xl bg-blue-500 inset-shadow-full/20 dark:inset-shadow-full/60 disabled:opacity-80 disabled:cursor-not-allowed disabled:pointer-events-none" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario" disabled>
+                <span class="text-base font-medium text-gray-50" data-toggle-button-slot="visible">Siguiente</span>
                 <IconLoad width="36" height="36" class="fill-gray-50" data-toggle-button-slot="hidden"/>
             </ToggleButton>
 
@@ -55,12 +55,12 @@ import { IconLoad } from './ui/icons/solid';
 
 		<div class="space-y-3.5">
 
-        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50 inset-shadow-full inset-shadow-gray-900/20 dark:inset-shadow-gray-900/50" aria-label="Continuar con Google">
+        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50" aria-label="Continuar con Google">
         	    <IconGoogle width="20" height="20"/>
 				<span class="text-base font-medium text-gray-600">Continuar con Google</span>
         	</button>
 						
-        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50 inset-shadow-full inset-shadow-gray-900/20 dark:inset-shadow-gray-900/50" aria-label="Continuar con X">
+        	<button class="w-full flex justify-center items-center gap-3 h-12.5 px-4 rounded-3xl bg-gray-50" aria-label="Continuar con X">
         	    <IconX width="20" height="20"/>
 				<span class="text-base font-medium text-gray-600">Continuar con X</span>
         	</button>

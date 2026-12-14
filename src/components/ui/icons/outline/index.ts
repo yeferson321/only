@@ -6,6 +6,7 @@ export { default as IconEye } from './IconEye.svg';
 export { default as IconEyeSlash } from './IconEyeSlash.svg';
 export { default as IconHeart } from './IconHeart.svg';
 export { default as IconInformationCircle } from './IconInformationCircle.svg';
+export { default as IconLanguage } from './IconLanguage.svg';
 export { default as IconLink } from './IconLink.svg';
 export { default as IconMapPin } from './IconMapPin.svg';
 export { default as IconPhoto } from './IconPhoto.svg';
