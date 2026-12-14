@@ -11,3 +11,7 @@
     
     --inset-shadow-full: inset 0 0 6px var(--tw-inset-shadow-color, rgb(0 0 0 / 0.20));
 }
+
+button {
+    cursor: pointer;
+}
