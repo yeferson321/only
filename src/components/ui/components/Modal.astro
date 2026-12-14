@@ -36,7 +36,7 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     </div>
 </div>
 
-<style>
+<style >
 .modal {
     display: none;
     position: relative;
@@ -51,7 +51,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     position: fixed;
     inset: 0px;
     opacity: 0;
-    backdrop-filter: blur(1px);
     background-color: var(--overlay-color);
     transition: opacity var(--_transition);
 }
@@ -61,7 +60,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
 /* No captura clics: así llegan al overlay y solo el panel los recibe. */
 .modal-wrapper {
     position: fixed;
-    width: 100vw;
     inset: 0px;
     z-index: 50;
     width: 100vw;
@@ -125,7 +123,7 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
         let lastFocusedElement: HTMLElement | null = null;
 
         const setAccessibility = (isOpen: boolean) => {
-            modalElement.dataset.state = isOpen ? "open" : "closed";
+            
             modalElement.setAttribute("aria-hidden", String(!isOpen));
             openButtonElements.forEach((openButtonElement) => openButtonElement.setAttribute("aria-expanded", String(isOpen)));
         };
@@ -149,12 +147,21 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
             if (shouldUnmount) appendChildElement(modalElement);
 
             modalElement.dataset.state = "opening";
+           
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
 
-            getComputedStyle(panelElement).transform;
-            setAccessibility(true);
-            emitChange(true);
-            modalElement.addEventListener("keydown", handleKeyboard);
-            (focusableElement || modalElement).focus({ preventScroll: true });
+                    modalElement.dataset.state = "open";
+
+                    setAccessibility(true);
+
+                    emitChange(true);
+
+                    modalElement.addEventListener("keydown", handleKeyboard);
+
+                    (focusableElement || modalElement).focus({ preventScroll: true });
+                });
+            });
         };
 
         const hideModal = () => {
@@ -168,6 +175,8 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
             const animations = [...overlayElement.getAnimations(), ...panelElement.getAnimations({ subtree: true })];
 
             Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
+                modalElement.dataset.state = "closed";
+
                 setAccessibility(false);
                 emitChange(false);
                 if (shouldUnmount) removeElement(modalElement);
