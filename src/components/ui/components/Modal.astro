@@ -91,16 +91,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
     opacity: 1;
     transform: none;
 }
-
-/* El fade lo hace el contenido (el vidrio), no el panel. */
-/* .modal-panel > :global(*) {
-    opacity: 0;
-    transition: opacity var(--_transition);
-}
-
-.modal[data-state="open"] .modal-panel > :global(*) {
-    opacity: 1;
-} */
 </style>
 
 <script>
@@ -125,7 +115,7 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
         let lastFocusedElement: HTMLElement | null = null;
 
         const setAccessibility = (isOpen: boolean) => {
-            
+            modalElement.dataset.state = isOpen ? 'open' : 'closed';
             modalElement.setAttribute("aria-hidden", String(!isOpen));
             openButtonElements.forEach((openButtonElement) => openButtonElement.setAttribute("aria-expanded", String(isOpen)));
         };
@@ -153,8 +143,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
 
-                    modalElement.dataset.state = "open";
-
                     setAccessibility(true);
 
                     emitChange(true);
@@ -177,8 +165,6 @@ const { id, class: className, overlayColor, verticalPosition = 'center', offset,
             const animations = [...overlayElement.getAnimations(), ...panelElement.getAnimations({ subtree: true })];
 
             Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
-                modalElement.dataset.state = "closed";
-
                 setAccessibility(false);
                 emitChange(false);
                 if (shouldUnmount) removeElement(modalElement);

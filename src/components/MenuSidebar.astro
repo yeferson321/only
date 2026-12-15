@@ -1,0 +1,47 @@
+---
+import { Sidebar, ToggleButton } from '../components/ui/components';
+import { IconXmark, IconUser, IconSun, IconMoon, IconLanguage } from '../components/ui/icons/outline';
+import LoginModal from '@/components/LoginModal.astro'
+
+interface Props {
+    id: string;
+};
+
+const { id } = Astro.props;
+---
+
+<Sidebar id={id} overlayColor="rgba(0,0,0,0.3)" horizontalPosition="right" offset="1.8rem" unmount={false}>
+					
+	<div class="w-70 relative pt-16 pb-8 px-8 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-xl backdrop-saturate-200">
+						
+		<button type="button" class="absolute top-5.5 right-5.5 p-1" data-modal-close={id} aria-label="Cerrar modal de cambio de idioma">
+			<IconXmark stroke-width="1.8" width="26" height="26" class="stroke-gray-600 dark:stroke-gray-50"/>
+		</button>
+
+		<h2 id={`${id}-title`} class="mb-6 text-2xl font-medium text-center text-gray-800 dark:text-gray-50">Menu sidebar</h2>
+	
+		<div class="space-y-3.5 text-lg font-medium text-gray-800 dark:text-gray-50">
+								
+			<button type="button" class="w-full h-12.5 px-4 flex justify-center items-center gap-2 rounded-2xl bg-gray-50/60 dark:bg-gray-50/10 inset-shadow-full/10 dark:inset-shadow-full/40" data-modal-open="signin-modal" aria-label="Abrir modal de inicio de sesión" aria-haspopup="dialog" aria-expanded="false" aria-controls="signin-modal">
+				<IconUser stroke-width="1.6" width="20" height="20" class="stroke-gray-600 dark:stroke-gray-50"/>
+				Iniciar sesión
+			</button>
+
+			<LoginModal id="signin-modal"/>
+
+			<ToggleButton type="button" id="theme-button" class="w-full h-12.5 px-4 flex justify-center items-center gap-2 rounded-2xl bg-gray-50/60 dark:bg-gray-50/10 inset-shadow-full/10 dark:inset-shadow-full/40" ariaLabelVisible="Siguiente" ariaLabelHidden="Enviar formulario">
+				<IconSun stroke-width="1.6" width="20" height="20" class="stroke-gray-600 dark:stroke-gray-50" data-toggle-button-slot="visible"/>
+				<IconMoon stroke-width="1.6" width="20" height="20" class="stroke-gray-600 dark:stroke-gray-50" data-toggle-button-slot="hidden"/>
+				Cambiar tema
+    		</ToggleButton>
+
+			<button type="button" class="w-full h-12.5 px-4 flex justify-center items-center gap-2 rounded-2xl bg-gray-50/60 dark:bg-gray-50/10 inset-shadow-full/10 dark:inset-shadow-full/40" data-modal-open="language-switcher-modal" aria-label="Abrir modal de cambio de idioma" aria-haspopup="dialog" aria-expanded="false" aria-controls="language-switcher-modal">
+				<IconLanguage stroke-width="1.6" width="20" height="20" class="stroke-gray-600 dark:stroke-gray-50"/>
+				Cambiar idioma
+			</button>
+
+		</div>
+
+	</div>
+
+</Sidebar>
