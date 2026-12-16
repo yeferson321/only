@@ -13,7 +13,7 @@ declare namespace Cloudflare {
 }
 interface Env extends Cloudflare.Env {}
 
-// Runtime types generated with workerd@1.20261208.1 2026-12-08 global_fetch_strictly_public
+// Runtime types generated with workerd@1.20261208.1 2026-12-08
 // Begin runtime types
 /*! *****************************************************************************
 Copyright (c) Cloudflare. All rights reserved.
